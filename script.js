@@ -37,7 +37,6 @@ function toBase64(url) {
     img.onload = function () {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
-
       canvas.width = this.width;
       canvas.height = this.height;
       ctx.drawImage(this, 0, 0);
