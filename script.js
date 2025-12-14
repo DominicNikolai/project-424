@@ -40,7 +40,6 @@ function toBase64(url) {
       canvas.width = this.width;
       canvas.height = this.height;
       ctx.drawImage(this, 0, 0);
-
       resolve(canvas.toDataURL('image/png'));
     };
 
