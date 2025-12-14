@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 1</title>
+    <meta name="google" content="notranslate" />
+    <link rel="shortcut icon" href="assets/favicon.webp" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg>
+      <defs>
+        <filter id="ripple-filter">
+          <feImage x="250" y="250" width="0%" height="0%" result="rippleImage" />
+
+          <feDisplacementMap
+            id="displacement-map"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            in="SourceGraphic"
+            in2="rippleImage"
+            result="displacementMap"
+            color-interpolation-filters="sRGB"
+            scale="0"
+          />
+
+          <feComposite operator="in" in2="rippleImage"></feComposite>
+        </filter>
+      </defs>
+
+      <g id="logo">
+        <image
+          id="logo-image"
+          width="500"
+          height="500"
+          xlink:href="assets/image.webp"
+        />
+
+        <image
+          id="logo-overlay"
+          width="500"
+          height="500"
+          xlink:href="assets/image.webp"
+          filter="url(#ripple-filter)"
+        />
+      </g>
+    </svg>
+
+    <!-- // hazlo con https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.j -->
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
