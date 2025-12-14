@@ -3,7 +3,6 @@ const feImage = document.querySelector('feImage');
 
 toBase64(imgUrl).then(data => {
   feImage.setAttribute('href', data);
-
   const tl = gsap.timeline({
     repeat: -1,
     repeatDelay: 1
